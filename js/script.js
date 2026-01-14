@@ -17,3 +17,25 @@ function generateUniqueNumbers(amount, min, max) {
 
   return numbers;
 }
+
+// SELEZIONE ELEMENTI
+const numbersList = document.getElementById("numbers-list");
+const countdownEl = document.getElementById("countdown");
+const form = document.getElementById("answers-form");
+const inputs = document.querySelectorAll("#input-group input");
+const messageEl = document.getElementById("message");
+
+// VARIABILI
+let secretNumbers = [];
+let timeLeft = 30;
+
+// 1. GENERAZIONE NUMERI
+secretNumbers = generateUniqueNumbers(5, 1, 50);
+
+// Mostro i numeri in pagina
+secretNumbers.forEach((number) => {
+  const li = document.createElement("li");
+  li.textContent = number;
+  li.classList.add("fw-bold");
+  numbersList.appendChild(li);
+});
