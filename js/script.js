@@ -39,3 +39,39 @@ secretNumbers.forEach((number) => {
   li.classList.add("fw-bold");
   numbersList.appendChild(li);
 });
+
+// 3. NASCONDI NUMERI
+function startGame() {
+  numbersList.classList.add("d-none");
+  form.classList.remove("d-none");
+  countdownEl.textContent = "Ora inserisci i numeri!";
+}
+
+// 4. CONTROLLO RISPOSTE
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const userNumbers = [];
+  const guessedNumbers = [];
+
+  // Prendiamo i valori dagli input
+  inputs.forEach((input) => {
+    userNumbers.push(parseInt(input.value));
+  });
+
+  // Controllo numeri corretti
+  userNumbers.forEach((number) => {
+    if (secretNumbers.includes(number) && !guessedNumbers.includes(number)) {
+      guessedNumbers.push(number);
+    }
+  });
+
+  // 5. OUTPUT
+  if (guessedNumbers.length > 0) {
+    messageEl.textContent = `Hai indovinato ${
+      guessedNumbers.length
+    } numeri: ${guessedNumbers.join(", ")}`;
+  } else {
+    messageEl.textContent = "Non hai indovinato nessun numero ";
+  }
+});
